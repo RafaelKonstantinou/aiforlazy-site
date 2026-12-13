@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lazy AI Toolkit</title>
+<meta name="claude:search" content="A one-page link-in-bio style toolkit listing free and cheap AI tools for creators who want to do less work. Each tool has a one-line description and a link, with two featured picks for AI voiceover and auto-clipping videos. Bold lime green and black design with a sleepy AI logo and a follow button.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--lime:#c8ff3c;--ink:#0b0b0f;--bg:light-dark(#c8ff3c,#0b0b0f);--fg:light-dark(#0b0b0f,#c8ff3c);--card:light-dark(#0b0b0f,#17171d);--cfg:#f4f6ee;--mut:light-dark(#2a3311,#a9b38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+main{max-width:620px;margin:0 auto;padding:40px 18px 56px}
+header{text-align:center}
+.logo{width:112px;height:112px;border-radius:50%;background:var(--lime);display:block;margin:0 auto 18px;border:3px solid var(--ink)}
+h1{font:400 clamp(36px,9vw,52px)/1.05 "Archivo Black",Impact,sans-serif;margin:0 0 10px}
+.lead{margin:0 auto;max-width:30em;color:var(--mut);font-size:17px}
+.follow{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;min-height:52px;padding:0 26px;width:fit-content;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:800;text-decoration:none;font-size:17px}
+.follow:focus-visible,.tool:focus-visible,.feat a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+h2{font:400 22px/1.2 "Archivo Black",Impact,sans-serif;margin:40px 0 14px}
+.feat{display:grid;gap:12px}
+.feat article{background:var(--card);color:var(--cfg);border-radius:20px;padding:20px;border:2px solid var(--ink)}
+.feat h3{margin:0 0 4px;font:400 24px/1.1 "Archivo Black",Impact,sans-serif;color:var(--lime)}
+.feat p{margin:0 0 14px;color:#cfd4c2}
+.feat a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--lime);color:var(--ink);font-weight:800;text-decoration:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:#2a2a33;color:var(--lime);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.list{display:grid;gap:10px}
+.tool{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:light-dark(#0b0b0f0d,#ffffff0d);border:2px solid light-dark(#0b0b0f,#2a2a33);text-decoration:none;transition:transform .15s}
+.tool:hover{transform:translateY(-2px)}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font:400 18px "Archivo Black",sans-serif}
+.tool b{display:block;font-size:17px}
+.tool span{display:block;font-size:15px;color:var(--mut);line-height:1.4}
+.tool i{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
+.disc{font-size:13px;color:var(--mut);margin:14px 2px 0}
+footer{text-align:center;margin-top:44px;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.tool{transition:none}.tool:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="logo" viewBox="0 0 1080 1080" role="img" aria-label="AI zzz logo"><rect width="1080" height="1080" fill="#c8ff3c"/><path fill="#0b0b0f" fill-rule="evenodd" d="M372 401h115l104 306h-96l-14-50H378l-15 50h-93zm26 190h63l-32-113zM608 401h85v306h-85zM705 378h49v14l-28 28h28v13h-49v-15l27-27h-27zM794 292h37v13l-21 21h21v8h-37v-12l21-21h-21zM862 228h29v9l-16 16h16v7h-29v-9l15-15h-15z"/></svg>
+<h1>Lazy AI Toolkit</h1>
+<p class="lead">The AI tools I actually use to make content with less effort. Most are free to start. Tap one and let the robots do the work.</p>
+<a class="follow" href="https://www.instagram.com/aiforlazy.people/">Follow @aiforlazy.people</a>
+</header>
+
+<h2>My two favourites</h2>
+<section class="feat">
+<article><div class="tag">Voice</div><h3>ElevenLabs</h3><p>Turn any script into a natural voiceover, clone your own voice, or dub a video into another language.</p><a href="https://try.elevenlabs.io/aiforlazypeople" rel="sponsored noopener">Try ElevenLabs free</a></article>
+<article><div class="tag">Video</div><h3>OpusClip</h3><p>Drop in one long video and get a stack of captioned, ready-to-post Reels and Shorts back.</p><a href="https://opus.pro/?via=rafael7b" rel="sponsored noopener">Try OpusClip free</a></article>
+</section>
+<p class="disc">These two are affiliate links: if you sign up for a paid plan, I may earn a commission at no extra cost to you. Everything else below is not sponsored.</p>
+
+<h2>More free tools</h2>
+<nav class="list" id="list"></nav>
+
+<footer>Made by @aiforlazy.people · Free plans and limits change, so check each site for current pricing.</footer>
+</main>
+<script>
+{
+const t=[
+["NotebookLM","Upload a PDF or notes and get a podcast-style audio summary.","Free","https://notebooklm.google/"],
+["ChatGPT","Write captions, scripts and hooks in seconds.","Free plan","https://chatgpt.com/"],
+["Claude","Rewrite, summarise and brainstorm with a sharp writing partner.","Free plan","https://claude.ai/"],
+["Perplexity","Research any topic with answers that cite their sources.","Free plan","https://www.perplexity.ai/"],
+["CapCut","Edit Reels on your phone with auto captions and AI effects.","Free plan","https://www.capcut.com/"],
+["Canva","Design thumbnails, carousels and posts with Magic Studio.","Free plan","https://www.canva.com/"],
+["Gamma","Type a topic and get a finished slide deck or one-page site.","Free plan","https://gamma.app/"],
+["Suno","Make a full song, with vocals, from one line of text.","Free plan","https://suno.com/"],
+["Ideogram","Generate images with text that is actually readable.","Free plan","https://ideogram.ai/"]
+];
+document.getElementById('list').innerHTML=t.map(([n,d,p,u])=>`<a class="tool" href="${u}" rel="noopener"><div class="ic">${n[0]}</div><div><b>${n}</b><span>${d}</span></div><i>${p}</i></a>`).join('');
+}
+</script>
+</body>
+</html>
