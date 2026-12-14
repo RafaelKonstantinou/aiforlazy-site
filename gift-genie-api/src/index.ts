@@ -4,7 +4,7 @@ export interface Env {
   ANTHROPIC_API_KEY: string;
   ALLOWED_ORIGINS: string;
   MODEL: string;
-  LIMITER: RateLimit;
+  LIMITER?: RateLimit; // optional: per-visitor rate limit binding
   ANTHROPIC_BASE_URL?: string; // only for local testing
 }
 
@@ -80,7 +80,7 @@ export default {
     if (!allowed.includes(origin)) return json({ error: "Not allowed" }, 403);
 
     const ip = req.headers.get("cf-connecting-ip") || "unknown";
-    const { success } = await env.LIMITER.limit({ key: ip });
+    const { success } = env.LIMITER ? await env.LIMITER.limit({ key: ip }) : { success: fallbackLimit(ip) };
     if (!success) return json({ error: "Slow down a little. Try again in a minute." }, 429);
 
     let input: Record<string, unknown>;
@@ -128,6 +128,17 @@ export default {
     }
   },
 } satisfies ExportedHandler<Env>;
+
+// Simple in-memory limit used when no rate limit binding is set up (per Worker instance).
+const hits = new Map<string, number[]>();
+function fallbackLimit(ip: string, limit = 6, windowMs = 60_000): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < windowMs);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length <= limit;
+}
 
 export function validate(data: unknown): GiftResult | null {
   if (!data || typeof data !== "object") return null;
