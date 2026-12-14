@@ -99,11 +99,13 @@ export default {
 
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
     try {
+      const model = env.MODEL || "claude-haiku-5-5";
+      // Server-side refusal fallbacks exist for Opus 5.5 / Sonnet 5.5, not Haiku 5.5.
+      const fallback = model === "claude-opus-5-5" || model === "claude-sonnet-5-5";
       const res = await client.beta.messages.create({
-        model: env.MODEL || "claude-opus-5-5",
+        model,
         max_tokens: 4000,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
+        ...(fallback ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
         output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
         system: SYSTEM,
         messages: [
