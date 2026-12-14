@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift Genie</title>
+<meta name="claude:search" content="Gift Genie is a free AI gift finder. Answer three quick questions about who the gift is for, what they are into and your budget, and get five specific gift ideas with shop links plus a ready-to-copy card message. Bold lime green and black design matching the Lazy AI Toolkit. Also known as a gift idea generator or present finder.">
+<meta name="description" content="Free AI gift finder. Answer 3 questions, get 5 gift ideas and a card message in seconds.">
+<meta property="og:title" content="Gift Genie: the lazy way to find the perfect gift">
+<meta property="og:description" content="Answer 3 questions, get 5 gift ideas and a card message in seconds. Free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--lime:#c8ff3c;--ink:#0b0b0f;--bg:light-dark(#c8ff3c,#0b0b0f);--fg:light-dark(#0b0b0f,#c8ff3c);--card:#0b0b0f;--panel:light-dark(#0b0b0f,#17171d);--cfg:#f4f6ee;--mut:light-dark(#2a3311,#a9b38a);--soft:#cfd4c2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+main{max-width:1180px;margin:0 auto;padding:32px max(16px,4vw) 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-weight:800}
+.top a{text-decoration:none;font-size:15px}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,58px);margin-bottom:10px}
+.lead{margin:0 0 24px;max-width:34em;color:var(--mut);font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--panel);color:var(--cfg);border-radius:24px;padding:22px;border:2px solid var(--ink)}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend,label.q{display:block;font-weight:800;font-size:17px;margin-bottom:8px;color:var(--lime)}
+legend span,label.q span{color:var(--soft);font-weight:400;font-size:14px;margin-left:4px}
+input,textarea,select{width:100%;font:16px/1.4 Inter,sans-serif;color:var(--cfg);background:#1f1f27;border:2px solid #2f2f3a;border-radius:14px;padding:12px 14px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.chip:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:2px solid #2f2f3a;background:transparent;color:var(--cfg);border-radius:999px;padding:8px 14px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8em);gap:8px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.go{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--lime);color:var(--ink);font:400 20px "Archivo Black",sans-serif;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.out{display:grid;gap:12px}
+.label{font-size:14px;color:var(--mut);margin:0 0 2px}
+.gift{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;background:var(--panel);color:var(--cfg);border:2px solid var(--ink);border-radius:20px;padding:16px}
+.n{width:46px;height:46px;border-radius:14px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:400 20px "Archivo Black",sans-serif}
+.gift h3{font-size:20px;color:var(--lime);margin-bottom:4px}
+.gift p{margin:0 0 10px;color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.price{font-weight:800}
+.buy{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:800;text-decoration:none}
+.card{background:var(--cfg);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:18px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card blockquote{margin:0 0 12px;font-size:17px;white-space:pre-line}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.ghost{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 15px Inter,sans-serif;cursor:pointer}
+.err{background:#ff5a4e;color:#fff;border-radius:16px;padding:14px 16px;font-weight:600}
+.wait{background:var(--panel);color:var(--cfg);border-radius:20px;padding:22px;font-weight:600}
+.dots::after{content:"";animation:d 1.2s steps(4) infinite}
+@keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.share{margin-top:4px}
+.disc{font-size:13px;color:var(--mut);margin:28px 0 0;max-width:60em}
+footer{margin-top:20px;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.dots::after{animation:none;content:"..."}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="/">← Lazy AI Toolkit</a><a href="https://www.instagram.com/aiforlazy.people/">@aiforlazy.people</a></div>
+<h1>Gift Genie</h1>
+<p class="lead">Hate gift shopping? Answer 3 questions and get 5 gift ideas plus a card message in about 10 seconds. Free.</p>
+
+<div class="grid">
+<form id="f" novalidate>
+  <fieldset>
+    <legend>1. Who's it for?</legend>
+    <div class="chips" data-for="who">
+      <button type="button" class="chip">Mum</button><button type="button" class="chip">Dad</button><button type="button" class="chip">Partner</button><button type="button" class="chip">Best friend</button><button type="button" class="chip">Sibling</button><button type="button" class="chip">Coworker</button>
+    </div>
+    <label class="q" for="who" hidden>Who it's for</label>
+    <input id="who" name="who" maxlength="120" placeholder="e.g. my dad, 60, has everything" autocomplete="off" required>
+  </fieldset>
+  <fieldset>
+    <label class="q" for="likes">2. What are they into? <span>the more detail, the better</span></label>
+    <textarea id="likes" name="likes" maxlength="300" placeholder="e.g. fishing, bad jokes, always cold, just retired" required></textarea>
+  </fieldset>
+  <fieldset>
+    <legend>3. Budget?</legend>
+    <div class="chips" data-for="budget">
+      <button type="button" class="chip">Under 20</button><button type="button" class="chip">20 to 50</button><button type="button" class="chip">50 to 100</button><button type="button" class="chip">100+</button>
+    </div>
+    <div class="row">
+      <label class="q" for="budget" hidden>Budget</label>
+      <input id="budget" name="budget" maxlength="40" placeholder="or type it, e.g. 40" required>
+      <label class="q" for="currency" hidden>Currency</label>
+      <select id="currency" name="currency"><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="USD">$ USD</option></select>
+    </div>
+  </fieldset>
+  <fieldset>
+    <label class="q" for="occasion">Occasion</label>
+    <select id="occasion" name="occasion"><option>Christmas</option><option>Birthday</option><option>Valentine's Day</option><option>Anniversary</option><option>Mother's Day</option><option>Father's Day</option><option>Thank you</option><option>Just because</option></select>
+  </fieldset>
+  <button class="go" id="go" type="submit">Find 5 gifts</button>
+</form>
+
+<section class="out" id="out" aria-live="polite"></section>
+</div>
+
+<p class="disc">Some links are affiliate links: if you buy something, I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Ideas are AI-generated, so check details and prices in the shop before you buy.</p>
+<footer>Made by @aiforlazy.people · <a href="/">More lazy AI tools</a></footer>
+</main>
+<script>
+{
+// ---- settings: fill these in once the accounts exist ----
+const API = window.GG_API || "https://gift-genie-api.REPLACE-ME.workers.dev/api/gifts";
+const AFF = {
+  amazon: {                      // Amazon Associates tag per store, e.g. "aiforlazy-20"
+    USD: { host: "www.amazon.com", tag: "" },
+    GBP: { host: "www.amazon.co.uk", tag: "" },
+    EUR: { host: "www.amazon.de", tag: "" },
+  },
+  etsy: { rakutenId: "", rakutenMid: "" },   // Etsy affiliate via Rakuten deep links
+  gyg: { partnerId: "" },                    // GetYourGuide partner id (Travelpayouts)
+};
+// ----------------------------------------------------------
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SHOP = { amazon: "Amazon", etsy: "Etsy", experience: "GetYourGuide" };
+const enc = encodeURIComponent;
+
+function link(g, cur) {
+  const q = enc(g.search);
+  if (g.shop === "etsy") {
+    const u = `https://www.etsy.com/search?q=${q}`;
+    return AFF.etsy.rakutenId ? `https://click.linksynergy.com/deeplink?id=${enc(AFF.etsy.rakutenId)}&mid=${enc(AFF.etsy.rakutenMid)}&murl=${enc(u)}` : u;
+  }
+  if (g.shop === "experience") {
+    return `https://www.getyourguide.com/s/?q=${q}` + (AFF.gyg.partnerId ? `&partner_id=${enc(AFF.gyg.partnerId)}` : "");
+  }
+  const a = AFF.amazon[cur] || AFF.amazon.USD;
+  return `https://${a.host}/s?k=${q}` + (a.tag ? `&tag=${enc(a.tag)}` : "");
+}
+
+// quick-pick chips fill the text fields
+document.querySelectorAll(".chips").forEach((box) => {
+  const input = $(box.dataset.for);
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+    input.value = box.dataset.for === "who" ? `my ${b.textContent.toLowerCase()}` : b.textContent;
+    input.focus();
+  });
+  box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+});
+
+// guess currency from the visitor's locale
+try {
+  const loc = navigator.language || "";
+  if (/-GB$/.test(loc)) $("currency").value = "GBP";
+  else if (/-(US|CA)$/.test(loc)) $("currency").value = "USD";
+} catch {}
+
+function render(data, cur, example) {
+  const gifts = data.gifts.map((g, i) => `
+    <article class="gift"><div class="n">${i + 1}</div><div>
+      <h3>${esc(g.name)}</h3><p>${esc(g.why)}</p>
+      <div class="meta"><a class="buy" href="${esc(link(g, cur))}" target="_blank" rel="sponsored noopener">Find on ${SHOP[g.shop] || "Amazon"}</a><span class="price">${esc(g.price)}</span></div>
+    </div></article>`).join("");
+  $("out").innerHTML = `
+    <p class="label">${example ? "Example result for “my dad, 60, has everything · fishing, bad jokes · €40”" : "Your 5 gift ideas"}</p>
+    ${gifts}
+    <div class="card"><h3>Card message</h3><blockquote id="msg">${esc(data.card)}</blockquote>
+      <div class="btns"><button class="ghost" type="button" id="copy">Copy message</button><button class="ghost share" type="button" id="share">Send Gift Genie to a friend</button></div>
+    </div>`;
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(data.card); $("copy").textContent = "Copied ✓"; } catch { $("copy").textContent = "Select the text to copy"; }
+  };
+  $("share").onclick = async () => {
+    const url = location.origin + location.pathname;
+    try {
+      if (navigator.share) await navigator.share({ title: "Gift Genie", text: "This AI finds the perfect gift in 10 seconds 🎁", url });
+      else { await navigator.clipboard.writeText(url); $("share").textContent = "Link copied ✓"; }
+    } catch {}
+  };
+}
+
+const EXAMPLE = {
+  gifts: [
+    { name: "Personalised fishing lure box", why: "Practical for every trip, and his name on it makes it feel made for him.", price: "€30–40", shop: "etsy", search: "personalized fishing tackle box engraved" },
+    { name: "Heated fingerless fishing gloves", why: "Fixes cold hands on early mornings by the water.", price: "€25–35", shop: "amazon", search: "heated fishing gloves fingerless" },
+    { name: "Dad jokes book for fishermen", why: "Fresh material for someone who loves a bad joke.", price: "€10–15", shop: "amazon", search: "fishing dad jokes book" },
+    { name: "Half-day sea fishing trip", why: "A day out he'll talk about, rather than another thing on the shelf.", price: "€40–60", shop: "experience", search: "sea fishing trip" },
+    { name: "Compact folding fishing chair with cooler", why: "Retirement means longer sessions, so comfort matters.", price: "€35–45", shop: "amazon", search: "folding fishing chair with cooler bag" },
+  ],
+  card: "Happy Christmas, Dad! Here's to more early mornings, bigger fish and even worse jokes. Love you.",
+};
+render(EXAMPLE, "EUR", true);
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = { who: $("who").value.trim(), likes: $("likes").value.trim(), budget: $("budget").value.trim(), currency: $("currency").value, occasion: $("occasion").value };
+  if (!body.who || !body.likes || !body.budget) {
+    $("out").innerHTML = `<div class="err">Answer all 3 questions first.</div>`;
+    return;
+  }
+  try { localStorage.setItem("gg-last", JSON.stringify(body)); } catch {}
+  $("go").disabled = true;
+  $("out").innerHTML = `<div class="wait"><span class="dots">The genie is thinking</span></div>`;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.gifts) throw new Error(data.error || "Something went wrong. Try again.");
+    render(data, body.currency, false);
+    $("out").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  } catch (err) {
+    $("out").innerHTML = `<div class="err">${esc(err.message === "Failed to fetch" ? "Can't reach Gift Genie right now. Check your connection and try again." : err.message)}</div>`;
+  } finally {
+    $("go").disabled = false;
+  }
+});
+
+// bring back the last answers
+try {
+  const last = JSON.parse(localStorage.getItem("gg-last") || "null");
+  if (last) for (const k of ["who", "likes", "budget", "currency", "occasion"]) if (last[k]) $(k).value = last[k];
+} catch {}
+}
+</script>
+</body>
+</html>
