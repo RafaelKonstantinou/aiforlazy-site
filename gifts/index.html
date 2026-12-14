@@ -37,14 +37,14 @@ main.wrap{position:relative;z-index:2;margin-top:-96px;padding-bottom:56px}
 form{background:var(--paper);color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 24px 50px -24px #0b0b0fb3}
 fieldset{border:0;margin:0 0 20px;padding:0}
 legend,label.q{display:block;font:400 18px/1.2 "Archivo Black",sans-serif;margin-bottom:10px}
-legend span,label.q span{font:600 13px Inter,sans-serif;color:#5b6248;margin-left:4px}
+legend span,label.q span{display:block;font:600 13px/1.4 Inter,sans-serif;color:#5b6248;margin-top:2px}
 input,textarea,select{width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;caret-color:var(--ink)}
 input::placeholder,textarea::placeholder{color:#6f7660}
 input:hover,textarea:hover,select:hover{border-color:#b9bea8}
 textarea{min-height:84px;resize:vertical}
 input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.chip{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:600 14px Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
 .chip:hover{background:#e6e9da}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--lime)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,8em);gap:8px}
@@ -90,6 +90,12 @@ footer{border-top:2px solid var(--ink3);margin-top:40px;padding-top:20px;font-si
 @media(max-width:600px){.xmas{display:none}}
 @media(prefers-reduced-motion:reduce){.xmas g{animation:none}}
 .aff{flex-basis:100%;font-size:12px;opacity:.75}
+.ghostgift{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;background:var(--ink2);border:2px solid var(--ink3);border-radius:20px;padding:18px;height:132px}
+.ghostgift i,.ghostgift b{display:block;border-radius:12px;background:var(--ink3);animation:pulse 1.4s ease-in-out infinite}
+.ghostgift i{height:46px}.ghostgift b{height:20px;width:70%;box-shadow:0 34px 0 var(--ink3),0 68px 0 var(--ink3)}
+@keyframes pulse{50%{opacity:.45}}
+footer a{display:inline-block;padding:10px 0}
+@media(prefers-reduced-motion:reduce){.ghostgift i,.ghostgift b{animation:none}}
 </style>
 <script data-cfasync="false" data-cmp-ab="2">
 (function () {
@@ -131,7 +137,7 @@ document.head.appendChild(script);
     <input id="who" name="who" maxlength="120" placeholder="e.g. my dad, 60, has everything" autocomplete="off" required>
   </fieldset>
   <fieldset>
-    <label class="q" for="likes">2. What are they into? <span>the more detail, the better</span></label>
+    <label class="q" for="likes">2. What are they into? <span>The more detail, the better.</span></label>
     <textarea id="likes" name="likes" maxlength="300" placeholder="e.g. fishing, bad jokes, always cold, just retired" required></textarea>
   </fieldset>
   <fieldset>
@@ -202,6 +208,7 @@ document.querySelectorAll(".chips").forEach((box) => {
     input.focus();
   });
   box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+  input.addEventListener("input", () => box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")));
 });
 
 // guess currency from the visitor's locale
@@ -253,7 +260,7 @@ $("f").addEventListener("submit", async (e) => {
   }
   try { localStorage.setItem("gg-last", JSON.stringify(body)); } catch {}
   $("go").disabled = true;
-  $("out").innerHTML = `<div class="wait"><span class="dots">The genie is thinking</span></div>`;
+  $("out").innerHTML = `<p class="label" role="status"><span class="dots">Finding 5 gifts</span></p>` + '<div class="ghostgift" aria-hidden="true"><i></i><b></b></div>'.repeat(5);
   try {
     const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
