@@ -74,7 +74,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .dots::after{content:"";animation:d 1.2s steps(4) infinite}
 @keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 .disc{font-size:13px;color:var(--mut);margin:32px 0 0;max-width:60em}
-footer{border-top:2px solid var(--ink3);margin-top:24px;padding-top:20px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer{border-top:2px solid var(--ink3);margin-top:40px;padding-top:20px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(max-width:860px){.out{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.dots::after{animation:none;content:"..."}.gift{animation:none}.go,.chip{transition:none}}
 
@@ -89,6 +89,7 @@ footer{border-top:2px solid var(--ink3);margin-top:24px;padding-top:20px;font-si
 .days svg{width:18px;height:18px}
 @media(max-width:600px){.xmas{display:none}}
 @media(prefers-reduced-motion:reduce){.xmas g{animation:none}}
+.aff{flex-basis:100%;font-size:12px;opacity:.75}
 </style>
 <script data-cfasync="false" data-cmp-ab="2">
 (function () {
@@ -155,8 +156,7 @@ document.head.appendChild(script);
 <section class="out" id="out" aria-live="polite"></section>
 </div>
 
-<p class="disc">Some links are affiliate links: if you buy something, I may earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
-<footer><span>Made by <a href="https://www.instagram.com/aiforlazy.people/">@aiforlazy.people</a></span><a href="/">More lazy AI tools</a></footer>
+<footer><span class="aff">Some links earn me a small commission. As an Amazon Associate I earn from qualifying purchases.</span><span>Made by <a href="https://www.instagram.com/aiforlazy.people/">@aiforlazy.people</a></span><a href="/">More lazy AI tools</a></footer>
 </main>
 <script>
 {
