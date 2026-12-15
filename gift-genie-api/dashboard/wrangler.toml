@@ -1,0 +1,7 @@
+# Deploys the single-file dashboard worker from GitHub Actions.
+# keep_vars leaves any variables set in the Cloudflare dashboard alone; secrets are never touched by a deploy.
+name = "gift-genie-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+keep_vars = true
