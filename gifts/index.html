@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gift Genie: the lazy way to find the perfect gift</title>
 <meta name="claude:search" content="Gift Genie is a free AI gift finder. Answer three quick questions about who the gift is for, what they are into and your budget, and get five specific gift ideas with shop links, revealed like advent calendar doors. Festive red design with lime accents and falling snow. Also known as a gift idea generator or present finder.">
@@ -121,7 +123,8 @@ document.head.appendChild(script);
 <script>
 {
 // ---- settings: fill these in once the accounts exist ----
-const API = window.GG_API || "https://gift-genie-api.rafael-constantinou9.workers.dev/api/gifts";
+const API = "https://gift-genie-api.rafael-constantinou9.workers.dev/api/gifts";
+const TURNSTILE_SITEKEY = ""; // Cloudflare Turnstile bot check: fill in to switch it on
 const AFF = {
   amazon: {                      // Amazon Associates tag per store, e.g. "aiforlazy-20"
     USD: { host: "www.amazon.com", tag: "" },
@@ -149,6 +152,13 @@ function link(g, cur) {
   }
   const a = AFF.amazon[cur] || AFF.amazon.USD;
   return `https://${a.host}/s?k=${q}` + (a.tag ? `&tag=${enc(a.tag)}` : "");
+}
+
+if (TURNSTILE_SITEKEY) {
+  const box = document.createElement("div");
+  box.className = "cf-turnstile"; box.dataset.sitekey = TURNSTILE_SITEKEY; box.dataset.appearance = "interaction-only"; box.dataset.size = "flexible";
+  $("go").before(box);
+  const sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"; sc.async = true; document.head.appendChild(sc);
 }
 
 // quick-pick chips fill the text fields
@@ -208,6 +218,7 @@ render(EXAMPLE, "EUR", true);
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();
   const body = { who: $("who").value.trim(), likes: $("likes").value.trim(), budget: $("budget").value.trim(), currency: $("currency").value, occasion: $("occasion").value };
+  if (TURNSTILE_SITEKEY) body.ts = window.turnstile ? turnstile.getResponse() : "";
   if (!body.who || !body.likes || !body.budget) {
     $("out").innerHTML = `<div class="err">Answer all 3 questions first.</div>`;
     return;
@@ -224,6 +235,7 @@ $("f").addEventListener("submit", async (e) => {
   } catch (err) {
     $("out").innerHTML = `<div class="err">${esc(err.message === "Failed to fetch" ? "Can't reach Gift Genie right now. Check your connection and try again." : err.message)}</div>`;
   } finally {
+    if (TURNSTILE_SITEKEY && window.turnstile) turnstile.reset();
     $("go").disabled = false;
   }
 });
