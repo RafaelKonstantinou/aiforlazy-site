@@ -1,0 +1,75 @@
+{
+  "guides": [
+    {
+      "slug": "pdf-to-podcast",
+      "tool": "notebooklm",
+      "title": "How to turn a PDF into a podcast with Gemini Notebook (NotebookLM)",
+      "h1": "Turn any PDF into a podcast with Gemini Notebook",
+      "desc": "Step-by-step: upload a PDF to Gemini Notebook (formerly NotebookLM) and get a podcast-style Audio Overview you can listen to, download or share. Free with a Google account.",
+      "lead": "Too much to read? Upload the PDF and listen to two AI hosts explain it while you walk, drive or cook. It takes about five minutes.",
+      "time": "About 5 minutes, plus a few minutes for it to generate",
+      "need": [
+        "A Google account",
+        "A PDF, notes or a link you want explained"
+      ],
+      "steps": [
+        [
+          "Open Gemini Notebook",
+          "Go to notebooklm.google and sign in with your Google account. (NotebookLM was renamed Gemini Notebook in July 2026; the address and your notebooks stayed the same.)"
+        ],
+        [
+          "Create a notebook and add your PDF",
+          "Start a new notebook and upload your PDF. You can add more sources to the same notebook, like notes, Google Docs or web links. Keep one topic per notebook."
+        ],
+        [
+          "Choose Audio Overview",
+          "In the Studio panel, select Audio Overview."
+        ],
+        [
+          "Pick a format",
+          "Deep Dive: two hosts discuss and connect the ideas. Brief: one speaker gives the key points in under two minutes. Immersive: a fuller show with music and sound effects (rolling out, 18+)."
+        ],
+        [
+          "Tell it what to focus on",
+          "Use the customise option, for example: “Explain it for a beginner and focus on chapter 3.”"
+        ],
+        [
+          "Generate, then listen, download or share",
+          "Generation can take a few minutes. You can then play it, download the audio file, or share a link (the notebook must be shared too)."
+        ]
+      ],
+      "tips": [
+        "Lecture notes and long reports work especially well.",
+        "With a Deep Dive you can join in interactive mode and ask the hosts a question (English only).",
+        "Overviews can contain mistakes, so check anything important against your PDF.",
+        "It works in more than 80 languages; by default it uses your Google account's language."
+      ],
+      "next": {
+        "h": "Turn it into content",
+        "p": "Want to post what you learned? Ask Claude or ChatGPT to turn the summary into a 30-second script, then make the voiceover with ElevenLabs.",
+        "links": [
+          "claude",
+          "elevenlabs"
+        ]
+      },
+      "faq": [
+        [
+          "Is Gemini Notebook free?",
+          "There's a free tier with a personal Google account. Usage limits apply and can change."
+        ],
+        [
+          "Is NotebookLM the same as Gemini Notebook?",
+          "Yes. Google renamed NotebookLM to Gemini Notebook in July 2026. Existing notebooks and links still work."
+        ],
+        [
+          "Can I download the podcast?",
+          "Yes, you can download the audio file. Some notebooks made from Play Books ebooks may not allow downloads."
+        ],
+        [
+          "Which languages does it support?",
+          "Audio Overviews work in more than 80 languages, including English, Spanish, French, German, Arabic and Hindi."
+        ]
+      ]
+    }
+  ]
+}

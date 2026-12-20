@@ -96,11 +96,14 @@ script.src = 'https://emrldtp.com/NjE3NTA1.js?t=617505';
 document.head.appendChild(script);
 })();
 </script>
+<!-- analytics:start (built by build/build.mjs) -->
+
+<!-- analytics:end -->
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <header class="hero"><div class="wrap">
-<nav><a class="brand" href="/"><svg viewBox="0 0 1080 1080" aria-hidden="true"><rect width="1080" height="1080" rx="240" fill="#c8ff3c"/><path fill="#0b0b0f" fill-rule="evenodd" d="M372 401h115l104 306h-96l-14-50H378l-15 50h-93zm26 190h63l-32-113zM608 401h85v306h-85zM705 378h49v14l-28 28h28v13h-49v-15l27-27h-27zM794 292h37v13l-21 21h21v8h-37v-12l21-21h-21zM862 228h29v9l-16 16h16v7h-29v-9l15-15h-15z"/></svg>AI for Lazy</a><div class="navl"><a href="/tools/">AI tools</a><a class="ig" href="https://www.instagram.com/aiforlazy.people/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Follow</a></div></nav>
+<nav><a class="brand" href="/"><svg viewBox="0 0 1080 1080" aria-hidden="true"><rect width="1080" height="1080" rx="240" fill="#c8ff3c"/><path fill="#0b0b0f" fill-rule="evenodd" d="M372 401h115l104 306h-96l-14-50H378l-15 50h-93zm26 190h63l-32-113zM608 401h85v306h-85zM705 378h49v14l-28 28h28v13h-49v-15l27-27h-27zM794 292h37v13l-21 21h21v8h-37v-12l21-21h-21zM862 228h29v9l-16 16h16v7h-29v-9l15-15h-15z"/></svg>AI for Lazy</a><div class="navl"><a href="/tools/">AI tools</a><a href="/guides/">Guides</a><a class="ig" href="https://www.instagram.com/aiforlazy.people/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Follow</a></div></nav>
 <div class="count" id="count" hidden><strong></strong><span></span></div>
 <h1>Gift <em>Genie</em></h1>
 <p class="lead">Hate gift shopping? Answer 3 questions and Gift Genie opens 5 gift ideas for you in about 10 seconds. Birthdays, anniversaries, thank-yous, Christmas. Free, no sign-up.</p>
@@ -136,11 +139,11 @@ document.head.appendChild(script);
     <label class="q" for="occasion">Occasion</label>
     <select id="occasion" name="occasion"><option>Christmas</option><option>Birthday</option><option>Valentine's Day</option><option>Anniversary</option><option>Mother's Day</option><option>Father's Day</option><option>Thank you</option><option>Just because</option></select>
   </fieldset>
-  <button class="cta go" id="go" type="submit">Find 5 gifts</button>
+  <button class="cta go" id="go" type="submit" data-umami-event="gift-search">Find 5 gifts</button>
 </form>
 <section class="out" id="out" aria-live="polite"></section>
 </div>
-<footer class="foot"><span class="aff">Some shop links are affiliate links: if you buy, I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. What you type is sent to an AI to write the ideas and isn't stored by us.</span><span>© 2026 AI for Lazy</span><nav aria-label="Footer"><a href="/tools/">More AI tools</a><a href="/about/">About</a><a href="/disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a></nav></footer>
+<footer class="foot"><span class="aff">Some shop links are affiliate links: if you buy, I may earn a commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. What you type is sent to an AI to write the ideas and isn't stored by us.</span><span>© 2026 AI for Lazy</span><nav aria-label="Footer"><a href="/tools/">More AI tools</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a></nav></footer>
 </main>
 <script>
 {
@@ -208,14 +211,14 @@ function render(data, cur, example) {
   const gifts = data.gifts.map((g, i) => `
     <article class="gift open" style="--d:${i * 0.18 + 0.15}s"><div class="n">${i + 1}</div><div>
       <h3>${esc(g.name)}</h3><p>${esc(g.why)}</p>
-      <div class="meta"><a class="buy" href="${esc(link(g, cur))}" target="_blank" rel="sponsored noopener" data-umami-event="gift-click" data-umami-event-shop="${esc(g.shop)}">Find on ${SHOP[g.shop] || "Amazon"}</a><span class="price">${esc(g.price)}</span></div>
+      <div class="meta"><a class="buy" href="${esc(link(g, cur))}" target="_blank" rel="sponsored noopener" data-umami-event="gift-shop-click" data-umami-event-shop="${esc(g.shop)}">Find on ${SHOP[g.shop] || "Amazon"}</a><span class="price">${esc(g.price)}</span></div>
     </div><div class="door" aria-hidden="true">${i + 1}</div></article>`).join("");
   $("out").innerHTML = `
     <p class="label" title="Ideas are AI-generated, so check details and prices in the shop before you buy.">${example ? "Example result for “my dad, 60, has everything · fishing, bad jokes · €40”" : "Your 5 gift ideas"}</p>
     ${gifts}
     <p class="gnote">Shop links may be affiliate links (<a href="/disclosure/">disclosure</a>). Ideas are AI-generated and prices are typical ranges, so check details in the shop before you buy.</p>
     <div class="card"><h3>Know someone who hates gift shopping?</h3>
-      <div class="btns"><button class="ghost share" type="button" id="share">Send Gift Genie to a friend</button></div>
+      <div class="btns"><button class="ghost share" type="button" id="share" data-umami-event="gift-share">Send Gift Genie to a friend</button></div>
     </div>`;
   $("share").onclick = async () => {
     const url = location.origin + location.pathname;

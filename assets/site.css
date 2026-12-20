@@ -130,3 +130,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .prose .cats{margin-top:12px}
 .prose .tool span{color:var(--mut)}
 .tool .row .badge{flex:none;color:var(--lime);background:var(--ink);font-size:11px}
+
+/* growth: guides, disclosures next to buttons, FAQ */
+.afnote{font-size:13px;color:var(--mut);margin:-12px 0 18px}
+.afnote a{font-weight:700;color:inherit}
+.afnote.dark{color:#9ea391;margin:0;text-align:center}
+.pick .afnote.dark a{color:#d4d7c9}
+.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0 8px;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.steps li::before{content:counter(s);grid-row:1/3;width:40px;height:40px;border-radius:12px;background:var(--lime);display:grid;place-items:center;font:600 17px Unbounded,sans-serif}
+.steps b{font-size:17px}
+.steps span{color:var(--mut);font-size:16px}
+.example{background:var(--ink);color:#e9ecdf;border-radius:20px;padding:20px 22px;margin:22px 0}
+.example h3{color:var(--lime);font-size:17px;margin-bottom:10px}
+.example p{color:#e9ecdf}
+.example p+p{margin-top:6px}
+.facts{display:grid;gap:4px;background:var(--soft);border-radius:16px;padding:14px 18px;margin:6px 0 8px;font-size:16px}
+.facts p+p{margin:0}
+.faq{display:grid;gap:8px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:outside}
+.faq details p{color:var(--mut);padding-bottom:14px}
+.tool.guide i{color:var(--ink)}
+.tool.guide b{font-size:16px;line-height:1.3}

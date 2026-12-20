@@ -58,7 +58,73 @@
       "alts": [
         "notebooklm",
         "suno"
-      ]
+      ],
+      "title": "ElevenLabs guide: make an AI voiceover in 5 minutes (free plan)",
+      "guides": [],
+      "guide": {
+        "h": "How to make a voiceover with ElevenLabs",
+        "steps": [
+          [
+            "Create a free account",
+            "Use the button on this page. The free plan gives you a monthly allowance of credits, enough for several short Reel scripts."
+          ],
+          [
+            "Open Text to Speech and paste your script",
+            "Keep it short: a 30-second Reel is roughly 70 to 80 words."
+          ],
+          [
+            "Pick a voice",
+            "Start with the voices in your list, or browse the Voice Library for more. ElevenLabs' own advice: the voice matters more than any setting."
+          ],
+          [
+            "Pick the model",
+            "Use a multilingual model for anything that isn't English, and an English model for English-only scripts."
+          ],
+          [
+            "Leave the settings near default",
+            "Stability around 50 is a good start. Lower sounds more emotional but less predictable. Keep style exaggeration at 0. Speed goes from 0.7 to 1.2."
+          ],
+          [
+            "Generate, listen, download",
+            "Download as MP3 (or WAV), then drop it into CapCut or your editor and add captions."
+          ]
+        ],
+        "tips": [
+          "Add a dash where you want a short pause.",
+          "Write numbers and symbols as words (“twenty percent”, not “20%”), so they're read correctly.",
+          "Proofread: typos are read exactly as written.",
+          "Generate two or three takes and keep the best one. Each take uses credits."
+        ],
+        "example": {
+          "h": "A script that works for a 30-second Reel",
+          "lines": [
+            "You're still recording voiceovers yourself? Stop.",
+            "Paste your script into ElevenLabs, pick a voice, and hit generate.",
+            "Ten seconds later — a studio-quality voiceover.",
+            "No microphone. No retakes. No awkward voice cracks.",
+            "Follow for one lazy AI trick a day."
+          ]
+        },
+        "plans": "The free plan includes 10,000 credits a month. Instant voice cloning starts on Starter, which was $6 a month (first month $1) when I checked on 20 December 2026. Prices change, so check ElevenLabs' pricing page.",
+        "faq": [
+          [
+            "Is ElevenLabs free?",
+            "Yes. There's a free plan with a monthly credit allowance. Paid plans add more credits and features."
+          ],
+          [
+            "Can I clone my own voice for free?",
+            "No. Instant voice cloning starts on the Starter plan."
+          ],
+          [
+            "Does it work in other languages?",
+            "Yes. Use a multilingual model for non-English scripts. There's also a dubbing feature that translates a video's speech into another language."
+          ],
+          [
+            "Can I use the voices in monetised videos?",
+            "It depends on your plan. Check the commercial use terms on ElevenLabs' pricing page before you publish paid or sponsored work."
+          ]
+        ]
+      }
     },
     {
       "slug": "opusclip",
@@ -84,18 +150,83 @@
       ],
       "alts": [
         "capcut"
-      ]
+      ],
+      "title": "OpusClip guide: turn one long video into a week of Reels",
+      "guides": [],
+      "guide": {
+        "h": "How to turn a long video into Reels with OpusClip",
+        "steps": [
+          [
+            "Create a free account",
+            "Use the button on this page. The free plan gives you a monthly allowance of credits."
+          ],
+          [
+            "Add your video",
+            "Upload a file, or paste a link. OpusClip lists YouTube, Google Drive, Vimeo, Zoom and more as link sources (some link sources are listed under the Pro plan)."
+          ],
+          [
+            "Let it find the clips",
+            "Its ClipAnything AI looks at what's said and shown, and cuts the strongest moments into short vertical clips."
+          ],
+          [
+            "Sort by virality score",
+            "Each clip gets a score for how likely it is to do well. Use it to decide what to watch first, not as a promise."
+          ],
+          [
+            "Polish the captions and framing",
+            "Pick a caption style (OpusClip says captions are 97%+ accurate) and check the auto-reframe kept the speaker in shot."
+          ],
+          [
+            "Download or schedule",
+            "Download the clips, or schedule them to YouTube, TikTok, Instagram, Facebook, LinkedIn and X from OpusClip."
+          ]
+        ],
+        "tips": [
+          "Videos where people talk clearly work best: podcasts, interviews, talks, livestreams.",
+          "Watch the first two seconds of every clip. If the hook is weak, trim it.",
+          "On the free plan, download clips within 3 days, before they expire.",
+          "Post one clip a day instead of all of them at once."
+        ],
+        "example": {
+          "h": "What one video can become",
+          "lines": [
+            "A 40-minute podcast episode",
+            "→ 10 to 15 vertical clips with captions",
+            "→ two weeks of daily Reels and Shorts",
+            "→ one hour of your time instead of a full day of editing"
+          ]
+        },
+        "plans": "The free plan includes 60 credits a month, exports up to 1080p, adds a watermark, and clips expire after 3 days. Paid plans remove the watermark: Starter was $15 a month, or Pro $14.50 a month billed yearly, when I checked on 20 December 2026. Prices change, so check OpusClip's pricing page.",
+        "faq": [
+          [
+            "Is OpusClip free?",
+            "Yes. The free plan gives a monthly credit allowance, with a watermark on clips."
+          ],
+          [
+            "Does OpusClip add a watermark?",
+            "On the free plan, yes. Paid plans remove it."
+          ],
+          [
+            "Which languages does it support?",
+            "OpusClip says it supports English, German, Spanish, French, Portuguese and more than 20 other languages."
+          ],
+          [
+            "What kind of video works best?",
+            "Long videos with clear speech, like podcasts, interviews and talks. Silent or music-only videos give it less to work with."
+          ]
+        ]
+      }
     },
     {
       "slug": "notebooklm",
-      "name": "NotebookLM",
+      "name": "Gemini Notebook",
       "category": "voice",
       "affiliate": false,
       "url": "https://notebooklm.google/",
-      "cta": "Open NotebookLM",
+      "cta": "Open Gemini Notebook",
       "price": "Free",
-      "short": "Upload a PDF or notes and get a podcast-style audio summary.",
-      "intro": "NotebookLM is Google's research notebook. You upload your own sources, like PDFs, notes or links, and it answers questions about them or turns them into a podcast-style audio overview.",
+      "short": "Formerly NotebookLM. Upload a PDF or notes and get a podcast-style audio summary.",
+      "intro": "Gemini Notebook (called NotebookLM until July 2026) is Google's research notebook. You upload your own sources, like PDFs, notes or links, and it answers questions about them or turns them into a podcast-style Audio Overview.",
       "uses": [
         "Listening to a long PDF instead of reading it",
         "Studying from lecture notes and papers",
@@ -103,12 +234,16 @@
       ],
       "best": "Students and anyone with too much to read",
       "know": [
-        "You need a Google account.",
-        "It works from the sources you upload, so the answers stay on your material."
+        "You need a Google account. There's a free tier, with usage limits that can change.",
+        "It works from the sources you upload, so answers stay on your material, but Google warns overviews can still contain mistakes.",
+        "Audio Overviews work in more than 80 languages."
       ],
       "alts": [
         "perplexity",
         "claude"
+      ],
+      "guides": [
+        "pdf-to-podcast"
       ]
     },
     {
