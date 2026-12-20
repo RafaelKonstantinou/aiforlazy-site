@@ -17,3 +17,10 @@
     }
   }
 })();
+
+// "Copy prompt" buttons on guides
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const el = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = "Copied ✓"; }
+  catch { getSelection().selectAllChildren(el); b.textContent = "Selected: press copy"; }
+}));

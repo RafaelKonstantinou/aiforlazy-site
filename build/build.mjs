@@ -8,7 +8,7 @@ const SITE = "https://aiforlazy.com";
 const IG = "https://www.instagram.com/aiforlazy.people/";
 const read = (f) => JSON.parse(readFileSync(f, "utf8"));
 const { tools, categories, checked } = read("build/tools.json");
-const { guides } = read("build/guides.json");
+const { guides, reels } = read("build/guides.json");
 const { umamiWebsiteId } = read("build/site.json");
 const bySlug = Object.fromEntries(tools.map((t) => [t.slug, t]));
 const catOf = Object.fromEntries(categories.map((c) => [c.slug, c]));
@@ -152,9 +152,10 @@ for (const g of guides) {
 <p class="lead">${esc(g.lead)}</p>
 ${anyAff ? `<p class="note">This guide links to an affiliate partner, marked “Affiliate”. If you upgrade through it, I may earn a commission at no extra cost to you. <a href="/disclosure/">How this works</a></p>` : ""}
 <div class="facts"><p><strong>Time:</strong> ${esc(g.time)}</p><p><strong>You need:</strong> ${esc(g.need.join(", "))}</p><p><strong>Tool:</strong> <a href="/tools/${t.slug}/">${esc(t.name)}</a> (${esc(t.price)}${t.affiliate ? "" : ", not sponsored"})</p></div>
-${ctaBlock(t, "guide-top")}
+${t.affiliate ? ctaBlock(t, "guide-top") : `<p class="cta-row"><a class="btn line" ${outLink(t, "guide-top")}>${esc(t.cta)}</a></p>`}
 <h2>Step by step</h2>
 ${steps(g.steps)}
+${g.prompt ? `<h2>Copy this prompt</h2><div class="prompt"><pre id="prompt">${esc(g.prompt)}</pre><button class="btn dark copy" type="button" data-copy="prompt" data-umami-event="prompt-copy" data-umami-event-guide="${g.slug}">Copy prompt</button></div>` : ""}
 <h2>Tips</h2>
 ${ul(g.tips)}
 ${g.next ? `<div class="example"><h3>${esc(g.next.h)}</h3><p>${esc(g.next.p)}</p></div><div class="grid">${nextLinks.map(card).join("")}</div>` : ""}
@@ -180,6 +181,20 @@ write("/guides/", layout({
   desc: "Short, step-by-step guides to make AI do the boring work: voiceovers, turning long videos into Reels, turning PDFs into podcasts.",
   ld: [crumbs([["Guides", "/guides/"]])],
   body: `<section class="prose wide"><h1>Step-by-step guides</h1><p class="lead">Each guide shows one job AI can do for you, start to finish, in a few minutes.</p><div class="grid">${guideCards}</div></section>`,
+}));
+
+// link-in-bio page for Instagram: every Reel's trick, newest first
+write("/ig/", layout({
+  path: "/ig/",
+  title: "Tricks from the Reels | AI for Lazy",
+  desc: "Every AI trick from the @aiforlazy.people Reels, with the step-by-step guide and links. Find the one you just watched.",
+  body: `<section class="prose">
+<h1>Tricks from the Reels</h1>
+<p class="lead">Find the trick you just watched. Each one has the steps, the prompt and the links.</p>
+<div class="reels">${reels.map((r) => `<a class="reel" href="${r.href}" data-umami-event="ig-pick" data-umami-event-hack="${r.hack ?? "guide"}">${r.hack ? `<b>#${r.hack}</b>` : `<b>★</b>`}<span>${esc(r.title)}${r.date ? `<small>${esc(r.date)}</small>` : ""}</span><i>→</i></a>`).join("")}</div>
+<p class="note" style="margin-top:22px">Some guides link to affiliate partners, marked “Affiliate”. <a href="/disclosure/">Disclosure</a></p>
+<div class="cta-row"><a class="btn main" href="/tools/">All AI tools</a><a class="btn line" href="/gifts/">Gift Genie</a></div>
+</section>`,
 }));
 
 // one page per category
@@ -238,7 +253,7 @@ function region(file, name, html) {
   writeFileSync(file, s.slice(0, a + START.length) + "\n" + html + "\n" + s.slice(b));
 }
 region("index.html", "tools", categories.map((c) => catBlock(c, "h3")).join("\n"));
-region("index.html", "guides", `<div class="grid">${guideCards}</div>`);
+region("index.html", "guides", `<div class="grid">${guideItems.slice(0, 6).map((x) => `<a class="tool guide" href="${x.href}"><div class="row"><b>${esc(x.h)}</b></div><span>${esc(x.p)}</span><i>Step-by-step guide →</i></a>`).join("")}</div>`);
 region("index.html", "analytics", ANALYTICS);
 region("gifts/index.html", "analytics", ANALYTICS);
 

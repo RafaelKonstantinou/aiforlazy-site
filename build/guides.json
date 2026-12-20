@@ -69,7 +69,384 @@
           "Which languages does it support?",
           "Audio Overviews work in more than 80 languages, including English, Spanish, French, German, Arabic and Hindi."
         ]
+      ],
+      "hack": null
+    },
+    {
+      "slug": "screenshot-to-excel",
+      "tool": "chatgpt",
+      "hack": 8,
+      "date": "Sun 20 Dec",
+      "title": "Turn a screenshot of a table into Excel or Google Sheets with AI",
+      "h1": "Screenshot any table into Excel in 10 seconds",
+      "desc": "Stop retyping tables. Paste a screenshot into ChatGPT or Gemini, ask for CSV, and paste it into Excel or Google Sheets. Free, step by step, with the exact prompt.",
+      "lead": "Got a table stuck in a PDF, a photo or a website? Let AI read it and hand it back as spreadsheet data.",
+      "time": "About 1 minute",
+      "need": [
+        "A screenshot or photo of the table",
+        "ChatGPT or Gemini (free plans work)",
+        "Excel or Google Sheets"
+      ],
+      "steps": [
+        [
+          "Take a screenshot of the table",
+          "Crop it to just the table. A clear, straight screenshot gives the best result."
+        ],
+        [
+          "Paste it into ChatGPT or Gemini",
+          "Both free plans accept images. Paste the screenshot into the chat box."
+        ],
+        [
+          "Ask for CSV",
+          "Use the prompt below. CSV is plain text that every spreadsheet understands."
+        ],
+        [
+          "Copy the result into your spreadsheet",
+          "In Google Sheets, paste and use Data › Split text to columns if it lands in one column. In Excel, use Data › Text to Columns, or save it as a .csv file and open it."
+        ],
+        [
+          "Spot-check a few numbers",
+          "AI can misread a digit, especially in blurry images. Compare a few rows with the original before you use it."
+        ]
+      ],
+      "prompt": "Read the table in this image and return it as CSV only, with the header row first. Keep every row and column exactly as shown. Don't add totals, notes or commentary.",
+      "tips": [
+        "Big table? Split it into two screenshots and ask for each part.",
+        "Add “use a semicolon as the separator” if your numbers use commas for decimals.",
+        "Never paste tables with private data (bank details, ID numbers) into a chatbot."
+      ],
+      "faq": [
+        [
+          "Is this free?",
+          "Yes. The free plans of ChatGPT and Gemini can read images, within their usage limits."
+        ],
+        [
+          "How accurate is it?",
+          "Usually very good on clear screenshots, but not perfect. Always check a few numbers against the original."
+        ],
+        [
+          "Does it work with photos of paper?",
+          "Yes, if the photo is sharp and taken straight on."
+        ]
       ]
+    },
+    {
+      "slug": "ai-sound-effects",
+      "tool": "elevenlabs",
+      "hack": 9,
+      "date": "Mon 21 Dec",
+      "title": "Make any sound effect with AI (ElevenLabs Sound Effects guide)",
+      "h1": "Make any sound effect with AI",
+      "desc": "Describe a sound and ElevenLabs Sound Effects makes it: footsteps, whooshes, crowds, music stings. Step-by-step guide with prompt examples, settings and free plan notes.",
+      "lead": "No sound library, no searching for free downloads. Type what you want to hear and get four versions to choose from.",
+      "time": "About 2 minutes",
+      "need": [
+        "A free ElevenLabs account",
+        "A description of the sound you want"
+      ],
+      "steps": [
+        [
+          "Open Sound Effects",
+          "In ElevenLabs, find Sound Effects in the sidebar."
+        ],
+        [
+          "Describe the sound",
+          "Be specific: what it is, where it happens, how it sounds. Prompts can be up to 450 characters."
+        ],
+        [
+          "Set the length",
+          "Choose a duration up to 30 seconds, or leave it on auto. Turn on looping for background sounds like rain or traffic."
+        ],
+        [
+          "Generate and pick the best",
+          "Each generation gives you four versions. Listen and star the one you like."
+        ],
+        [
+          "Download and add it to your video",
+          "Download as MP3 or WAV from your history, then drop it into CapCut or your editor."
+        ]
+      ],
+      "prompt": "High-quality, professionally recorded whoosh transition, fast and clean, sound effects foley",
+      "tips": [
+        "One sound per prompt works best. Make sequences in separate generations and combine them in your editor.",
+        "Words like “high-quality”, “professionally recorded” and “foley” help.",
+        "Prompt influence (default 30%) controls how closely it follows your words. Raise it if results drift."
+      ],
+      "faq": [
+        [
+          "Is it free?",
+          "Sound Effects works on the free plan with its monthly credits. Paid plans add more credits and commercial-use rights; check ElevenLabs' pricing page before using sounds in paid work."
+        ],
+        [
+          "How long can a sound be?",
+          "Up to 30 seconds per generation."
+        ],
+        [
+          "What formats can I download?",
+          "MP3 or WAV."
+        ]
+      ]
+    },
+    {
+      "slug": "make-ai-ask-you-questions",
+      "tool": "chatgpt",
+      "hack": 10,
+      "date": "Tue 22 Dec",
+      "title": "Stop writing long prompts: make ChatGPT ask you questions first",
+      "h1": "Make the AI ask you questions first",
+      "desc": "The one-line prompt trick that makes ChatGPT, Claude or Gemini ask you what it needs before answering. Better answers without writing long prompts. Copy-paste prompt inside.",
+      "lead": "Short prompt, boring answer. Instead of writing a long prompt, let the AI interview you first.",
+      "time": "Under a minute",
+      "need": [
+        "Any AI chatbot: ChatGPT, Claude or Gemini"
+      ],
+      "steps": [
+        [
+          "Write your request as usual",
+          "For example: “Plan a 3-day trip to Rome.”"
+        ],
+        [
+          "Add the magic line",
+          "Paste the line below at the end of your request."
+        ],
+        [
+          "Answer its questions",
+          "Short answers are fine. The AI now knows your budget, taste and limits."
+        ],
+        [
+          "Get an answer made for you",
+          "It uses your answers, so the result fits instead of being generic."
+        ]
+      ],
+      "prompt": "Before you answer, ask me 5 questions you need answered to do this really well. Ask them all at once, then wait for my answers.",
+      "tips": [
+        "Works for trip plans, workout plans, emails, CVs, gift ideas and business ideas.",
+        "Change 5 to 3 if you're in a hurry.",
+        "Save the line in your phone's text shortcuts so you can type it in two letters."
+      ],
+      "faq": [
+        [
+          "Does it work in every chatbot?",
+          "Yes. It's plain language, so ChatGPT, Claude, Gemini and others all follow it."
+        ],
+        [
+          "Why does it help?",
+          "Most bad answers come from missing details. The questions collect them for you."
+        ]
+      ]
+    },
+    {
+      "slug": "rewrite-cv-for-job-ad",
+      "tool": "claude",
+      "hack": 11,
+      "date": "Wed 23 Dec",
+      "title": "Rewrite your CV for any job ad with AI in 1 minute (without inventing anything)",
+      "h1": "Rewrite your CV for any job ad in 1 minute",
+      "desc": "Paste the job ad and your CV into Claude or ChatGPT and get a version that matches the role, without made-up experience. Copy-paste prompt and privacy tips.",
+      "lead": "Applying to lots of jobs? Tailor your CV to each ad in a minute, using only what you've actually done.",
+      "time": "About 1 minute per job",
+      "need": [
+        "Your CV as text",
+        "The job ad",
+        "Claude or ChatGPT (free plans work)"
+      ],
+      "steps": [
+        [
+          "Remove private details",
+          "Delete your phone number, address and anything you don't want to share before pasting your CV into any chatbot."
+        ],
+        [
+          "Paste the job ad, then your CV",
+          "Label them clearly: “JOB AD:” and “MY CV:”."
+        ],
+        [
+          "Use the prompt below",
+          "It tells the AI to match the ad and, importantly, not to invent anything."
+        ],
+        [
+          "Read every line",
+          "Check that every claim is true and sounds like you. Fix anything that doesn't."
+        ],
+        [
+          "Put your contact details back",
+          "Then save it as a PDF with the job title in the file name."
+        ]
+      ],
+      "prompt": "Rewrite my CV to match this job ad. Use only facts that are already in my CV: don't invent skills, jobs, numbers or qualifications. Reorder and reword so the most relevant experience comes first and uses the ad's key words. Keep it to one page. Then list the requirements from the ad that my CV doesn't cover.",
+      "tips": [
+        "The list of missing requirements tells you what to address in your cover letter.",
+        "Ask for a 3-line summary at the top that matches the role.",
+        "Never send an AI-written CV without reading it fully."
+      ],
+      "faq": [
+        [
+          "Is it OK to use AI for my CV?",
+          "Yes, as long as everything in it is true and you've checked it. Recruiters care about accuracy."
+        ],
+        [
+          "Is my data safe?",
+          "Remove personal contact details first, and check the chatbot's privacy settings."
+        ]
+      ]
+    },
+    {
+      "slug": "clip-with-a-prompt",
+      "tool": "opusclip",
+      "hack": 13,
+      "date": "Fri 25 Dec",
+      "title": "Tell AI exactly which moments to clip: OpusClip ClipAnything prompts",
+      "h1": "Tell AI exactly which moments to clip",
+      "desc": "Use OpusClip's ClipAnything with a prompt like “find all the laughing scenes” to pull the exact moments you want from a long video. Steps, prompt examples and free plan notes.",
+      "lead": "Hours of holiday or gaming footage? Type what you want to find and OpusClip cuts those moments into clips.",
+      "time": "About 5 minutes, plus processing",
+      "need": [
+        "A free OpusClip account",
+        "A long video (file or link)"
+      ],
+      "steps": [
+        [
+          "Add your video",
+          "Upload a file or paste a link in OpusClip."
+        ],
+        [
+          "Choose ClipAnything",
+          "It understands what's seen and heard in the video, not just what's said."
+        ],
+        [
+          "Type what to find",
+          "Describe the moment: who, what's happening, the emotion or the sound. Prompts work in English."
+        ],
+        [
+          "Pick the clip length",
+          "Set it in the Clip Length option, not in the prompt."
+        ],
+        [
+          "Review, edit and download",
+          "Check each clip, adjust captions or framing in the editor, then download (within 3 days on the free plan)."
+        ]
+      ],
+      "prompt": "Find all the laughing scenes",
+      "tips": [
+        "Be specific: “the host unboxing a new gadget and explaining its features” beats “good moments”.",
+        "Say what to keep, not what to leave out.",
+        "Want one clip from several moments? Open it in the editor and use Add a Section."
+      ],
+      "faq": [
+        [
+          "Is it free?",
+          "OpusClip has a free plan with monthly credits; clips have a watermark and expire after 3 days."
+        ],
+        [
+          "What can I ask it to find?",
+          "Scenes, actions, people, emotions or sounds, for example “every goal”, “audience cheering” or “the funniest moments”."
+        ]
+      ]
+    },
+    {
+      "slug": "split-the-bill-from-receipt",
+      "tool": "chatgpt",
+      "hack": 14,
+      "date": "Sat 26 Dec",
+      "title": "Split any bill from a photo of the receipt with AI",
+      "h1": "Split any bill from one photo of the receipt",
+      "desc": "Take a photo of the receipt, tell ChatGPT or Gemini who had what, add the tip, and get everyone's share with the maths shown. Copy-paste prompt.",
+      "lead": "Never be the one doing maths at the dinner table again.",
+      "time": "About 1 minute",
+      "need": [
+        "A clear photo of the receipt",
+        "ChatGPT or Gemini (free plans work)"
+      ],
+      "steps": [
+        [
+          "Snap the receipt",
+          "Flat, well lit, all items visible."
+        ],
+        [
+          "Send it with the prompt below",
+          "Fill in who had what and the tip."
+        ],
+        [
+          "Check the maths",
+          "Ask it to show the working, and check the total matches the receipt."
+        ],
+        [
+          "Send everyone their share",
+          "Copy the summary into your group chat."
+        ]
+      ],
+      "prompt": "Here's our receipt. Split it between: [names]. [Name] had [items], [Name] had [items]. Shared items get split evenly between everyone. Add a [10]% tip. Show the maths, check it adds up to the receipt total, and finish with one line per person: name – amount.",
+      "tips": [
+        "If an item is misread, just correct it in the chat and ask it to redo the split.",
+        "Works for trips and shared shopping too."
+      ],
+      "faq": [
+        [
+          "Is it accurate?",
+          "It shows its working so you can check it. Always compare the final total with the receipt."
+        ]
+      ]
+    }
+  ],
+  "reels": [
+    {
+      "hack": 14,
+      "date": "Sat 26 Dec",
+      "title": "Split the bill from a photo",
+      "href": "/guides/split-the-bill-from-receipt/"
+    },
+    {
+      "hack": 13,
+      "date": "Fri 25 Dec",
+      "title": "Tell AI what to clip",
+      "href": "/guides/clip-with-a-prompt/"
+    },
+    {
+      "hack": 12,
+      "date": "Thu 24 Dec",
+      "title": "Last-minute gift in 30 seconds",
+      "href": "/gifts/"
+    },
+    {
+      "hack": 11,
+      "date": "Wed 23 Dec",
+      "title": "CV for any job ad",
+      "href": "/guides/rewrite-cv-for-job-ad/"
+    },
+    {
+      "hack": 10,
+      "date": "Tue 22 Dec",
+      "title": "Make AI ask you first",
+      "href": "/guides/make-ai-ask-you-questions/"
+    },
+    {
+      "hack": 9,
+      "date": "Mon 21 Dec",
+      "title": "AI sound effects",
+      "href": "/guides/ai-sound-effects/"
+    },
+    {
+      "hack": 8,
+      "date": "Sun 20 Dec",
+      "title": "Screenshot a table into Excel",
+      "href": "/guides/screenshot-to-excel/"
+    },
+    {
+      "hack": null,
+      "date": "",
+      "title": "Turn a PDF into a podcast",
+      "href": "/guides/pdf-to-podcast/"
+    },
+    {
+      "hack": null,
+      "date": "",
+      "title": "AI voiceover in 5 minutes",
+      "href": "/tools/elevenlabs/"
+    },
+    {
+      "hack": null,
+      "date": "",
+      "title": "Long video into a week of Reels",
+      "href": "/tools/opusclip/"
     }
   ]
 }
