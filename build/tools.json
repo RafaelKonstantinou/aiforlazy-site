@@ -1,0 +1,307 @@
+{
+  "checked": "20 December 2026",
+  "categories": [
+    {
+      "slug": "voice",
+      "name": "Voice and audio",
+      "blurb": "Voiceovers, music and audio summaries without a microphone.",
+      "title": "Best AI voice and audio tools"
+    },
+    {
+      "slug": "video",
+      "name": "Video and Reels",
+      "blurb": "Edit, clip and caption short videos in minutes.",
+      "title": "Best AI tools for video and Reels"
+    },
+    {
+      "slug": "writing",
+      "name": "Writing and research",
+      "blurb": "Captions, scripts, emails and research in seconds.",
+      "title": "Best AI tools for writing and research"
+    },
+    {
+      "slug": "design",
+      "name": "Design and images",
+      "blurb": "Thumbnails, posts and images without a designer.",
+      "title": "Best AI tools for design and images"
+    },
+    {
+      "slug": "slides",
+      "name": "Slides and websites",
+      "blurb": "Presentations and simple pages from a single prompt.",
+      "title": "Best AI tools for slides and websites"
+    }
+  ],
+  "tools": [
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "voice",
+      "affiliate": true,
+      "featured": true,
+      "url": "https://try.elevenlabs.io/aiforlazypeople",
+      "cta": "Try ElevenLabs free",
+      "price": "Free plan",
+      "short": "Turn any script into a natural voiceover, or dub a video into another language.",
+      "intro": "ElevenLabs makes realistic AI voices. You paste a script, pick a voice, and get an audio file you can drop straight into a video. It's the tool behind most of my faceless Reels.",
+      "uses": [
+        "Voiceovers for Reels, Shorts and YouTube without recording yourself",
+        "Cloning your own voice so the AI sounds like you",
+        "Dubbing a video into another language"
+      ],
+      "best": "Faceless creators, YouTube narration and explainer videos",
+      "know": [
+        "The free plan gives you a monthly allowance of credits, enough to test it on a few short scripts.",
+        "Instant voice cloning starts on the cheapest paid plan (Starter), not the free plan.",
+        "If you'll use the voices in paid or commercial work, check the plan details on their pricing page first."
+      ],
+      "alts": [
+        "notebooklm",
+        "suno"
+      ]
+    },
+    {
+      "slug": "opusclip",
+      "name": "OpusClip",
+      "category": "video",
+      "affiliate": true,
+      "featured": true,
+      "url": "https://opus.pro/?via=rafael7b",
+      "cta": "Try OpusClip free",
+      "price": "Free plan",
+      "short": "Drop in one long video and get captioned Reels and Shorts back.",
+      "intro": "OpusClip takes one long video, like a podcast, livestream or YouTube video, finds the strongest moments and turns them into short vertical clips with captions.",
+      "uses": [
+        "Turning a long video into a week of Reels and Shorts",
+        "Adding captions and reframing to vertical automatically",
+        "Repurposing podcasts and webinars"
+      ],
+      "best": "Podcasters, streamers and anyone with long videos",
+      "know": [
+        "The free plan gives you a monthly allowance of credits to try it.",
+        "Free clips carry a watermark and must be downloaded within 3 days.",
+        "Paid plans remove the watermark and add more credits."
+      ],
+      "alts": [
+        "capcut"
+      ]
+    },
+    {
+      "slug": "notebooklm",
+      "name": "NotebookLM",
+      "category": "voice",
+      "affiliate": false,
+      "url": "https://notebooklm.google/",
+      "cta": "Open NotebookLM",
+      "price": "Free",
+      "short": "Upload a PDF or notes and get a podcast-style audio summary.",
+      "intro": "NotebookLM is Google's research notebook. You upload your own sources, like PDFs, notes or links, and it answers questions about them or turns them into a podcast-style audio overview.",
+      "uses": [
+        "Listening to a long PDF instead of reading it",
+        "Studying from lecture notes and papers",
+        "Getting quick summaries with references back to your sources"
+      ],
+      "best": "Students and anyone with too much to read",
+      "know": [
+        "You need a Google account.",
+        "It works from the sources you upload, so the answers stay on your material."
+      ],
+      "alts": [
+        "perplexity",
+        "claude"
+      ]
+    },
+    {
+      "slug": "suno",
+      "name": "Suno",
+      "category": "voice",
+      "affiliate": false,
+      "url": "https://suno.com/",
+      "cta": "Open Suno",
+      "price": "Free plan",
+      "short": "Make a full song, with vocals, from one line of text.",
+      "intro": "Suno writes and sings a complete song from a short description: the genre, the mood and what it's about.",
+      "uses": [
+        "Birthday or joke songs for friends",
+        "Background music ideas",
+        "Having fun with lyrics"
+      ],
+      "best": "Personal projects and gifts",
+      "know": [
+        "On the free plan, songs are for non-commercial use only and Suno keeps ownership.",
+        "Paid plans give you ownership and commercial rights to the songs you make."
+      ],
+      "alts": [
+        "elevenlabs"
+      ]
+    },
+    {
+      "slug": "capcut",
+      "name": "CapCut",
+      "category": "video",
+      "affiliate": false,
+      "url": "https://www.capcut.com/",
+      "cta": "Open CapCut",
+      "price": "Free plan",
+      "short": "Edit Reels on your phone with auto captions and AI effects.",
+      "intro": "CapCut is a video editor for phone and desktop with automatic captions, templates and AI effects built in.",
+      "uses": [
+        "Editing Reels and TikToks on your phone",
+        "Auto captions in one tap",
+        "Using trending templates"
+      ],
+      "best": "Quick edits on your phone",
+      "know": [
+        "Some effects and templates are only on the paid plan."
+      ],
+      "alts": [
+        "opusclip"
+      ]
+    },
+    {
+      "slug": "chatgpt",
+      "name": "ChatGPT",
+      "category": "writing",
+      "affiliate": false,
+      "url": "https://chatgpt.com/",
+      "cta": "Open ChatGPT",
+      "price": "Free plan",
+      "short": "Write captions, scripts and hooks in seconds.",
+      "intro": "ChatGPT is OpenAI's AI assistant. Ask it in plain words and it writes, rewrites, explains and brainstorms.",
+      "uses": [
+        "Captions, hooks and video scripts",
+        "Emails and messages you don't want to write",
+        "Explaining something in simple words"
+      ],
+      "best": "Everyday writing and quick questions",
+      "know": [
+        "The free plan has usage limits on the most capable models.",
+        "Check facts before you rely on them."
+      ],
+      "alts": [
+        "claude",
+        "perplexity"
+      ]
+    },
+    {
+      "slug": "claude",
+      "name": "Claude",
+      "category": "writing",
+      "affiliate": false,
+      "url": "https://claude.ai/",
+      "cta": "Open Claude",
+      "price": "Free plan",
+      "short": "Rewrite, summarise and brainstorm with a sharp writing partner.",
+      "intro": "Claude is Anthropic's AI assistant. It's good at long documents, careful rewriting and thinking a problem through with you.",
+      "uses": [
+        "Summarising long documents",
+        "Rewriting text in your own tone",
+        "Planning and brainstorming"
+      ],
+      "best": "Long documents and careful writing",
+      "know": [
+        "The free plan has usage limits.",
+        "Check facts before you rely on them."
+      ],
+      "alts": [
+        "chatgpt",
+        "notebooklm"
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "category": "writing",
+      "affiliate": false,
+      "url": "https://www.perplexity.ai/",
+      "cta": "Open Perplexity",
+      "price": "Free plan",
+      "short": "Research any topic with answers that cite their sources.",
+      "intro": "Perplexity is an AI search engine. It answers your question in a few paragraphs and links the sources it used.",
+      "uses": [
+        "Quick research with sources",
+        "Comparing products or options",
+        "Fact-checking a claim"
+      ],
+      "best": "Research where you need the sources",
+      "know": [
+        "Open the linked sources for anything important; summaries can miss details."
+      ],
+      "alts": [
+        "chatgpt",
+        "notebooklm"
+      ]
+    },
+    {
+      "slug": "canva",
+      "name": "Canva",
+      "category": "design",
+      "affiliate": false,
+      "url": "https://www.canva.com/",
+      "cta": "Open Canva",
+      "price": "Free plan",
+      "short": "Design thumbnails, carousels and posts with Magic Studio.",
+      "intro": "Canva is a drag-and-drop design tool with thousands of templates and AI features (Magic Studio) for writing, images and resizing.",
+      "uses": [
+        "Instagram carousels and story graphics",
+        "YouTube thumbnails",
+        "Resizing one design for every platform"
+      ],
+      "best": "Social posts and simple graphics",
+      "know": [
+        "Some Magic Studio features and templates need Canva Pro."
+      ],
+      "alts": [
+        "ideogram",
+        "gamma"
+      ]
+    },
+    {
+      "slug": "ideogram",
+      "name": "Ideogram",
+      "category": "design",
+      "affiliate": false,
+      "url": "https://ideogram.ai/",
+      "cta": "Open Ideogram",
+      "price": "Free plan",
+      "short": "Generate images with text that is actually readable.",
+      "intro": "Ideogram is an AI image generator that is especially good at putting readable words inside images, like posters, logos and thumbnails.",
+      "uses": [
+        "Posters and thumbnails with text",
+        "Logo and sticker ideas",
+        "Quick illustrations"
+      ],
+      "best": "Images that need words in them",
+      "know": [
+        "The free plan has a limited number of generations."
+      ],
+      "alts": [
+        "canva"
+      ]
+    },
+    {
+      "slug": "gamma",
+      "name": "Gamma",
+      "category": "slides",
+      "affiliate": false,
+      "url": "https://gamma.app/",
+      "cta": "Open Gamma",
+      "price": "Free plan",
+      "short": "Type a topic and get a finished slide deck or one-page site.",
+      "intro": "Gamma builds a full presentation, document or simple web page from a short prompt, with layout and images done for you.",
+      "uses": [
+        "Slide decks for school or work",
+        "One-page sites and proposals",
+        "Turning notes into a presentation"
+      ],
+      "best": "Presentations in a hurry",
+      "know": [
+        "The free plan runs on credits, and some features need a paid plan."
+      ],
+      "alts": [
+        "canva",
+        "chatgpt"
+      ]
+    }
+  ]
+}
